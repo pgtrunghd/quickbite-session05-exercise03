@@ -1,0 +1,11 @@
+PASS: docker compose config resolves local .env without warnings.
+PASS: all 4 database URLs, usernames, passwords, server ports, published ports and healthchecks match prefixed variables.
+PASS: distinct override values remain isolated per service; shared DB_HOST and DB_PORT apply to all.
+PASS: .env.example resolves successfully; password values are placeholders.
+PASS: .env is ignored by Git and not tracked.
+No local password values are written to this report or config-example.yml.
+
+PASS: quickbite-user container receives resolved Spring datasource and port variables.
+PASS: quickbite-restaurant container receives resolved Spring datasource and port variables.
+PASS: quickbite-order container receives resolved Spring datasource and port variables.
+PASS: quickbite-notification container receives resolved Spring datasource and port variables.

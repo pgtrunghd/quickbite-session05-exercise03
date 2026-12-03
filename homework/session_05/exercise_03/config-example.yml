@@ -1,0 +1,130 @@
+name: quickbite-exercise03
+services:
+  quickbite-notification:
+    environment:
+      SERVER_PORT: "8084"
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      SPRING_DATASOURCE_PASSWORD: CHANGE_ME
+      SPRING_DATASOURCE_URL: jdbc:postgresql://quickbite-db:5432/postgres
+      SPRING_DATASOURCE_USERNAME: postgres
+    image: quickbite-notification-service:latest
+    networks:
+      quickbite-net: null
+    platform: linux/amd64
+    build:
+      context: /Users/phamgiatrung/IdeaProjects/quickbite-session05-exercise03/notification-service
+      dockerfile: Dockerfile
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1:8084/health/database
+      timeout: 5s
+      interval: 10s
+      retries: 6
+      start_period: 30s
+    ports:
+      - mode: ingress
+        target: 8084
+        published: "8084"
+        protocol: tcp
+  quickbite-order:
+    environment:
+      SERVER_PORT: "8083"
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      SPRING_DATASOURCE_PASSWORD: CHANGE_ME
+      SPRING_DATASOURCE_URL: jdbc:postgresql://quickbite-db:5432/postgres
+      SPRING_DATASOURCE_USERNAME: postgres
+    image: quickbite-order-service:latest
+    networks:
+      quickbite-net: null
+    platform: linux/amd64
+    build:
+      context: /Users/phamgiatrung/IdeaProjects/quickbite-session05-exercise03/order-service
+      dockerfile: Dockerfile
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1:8083/health/database
+      timeout: 5s
+      interval: 10s
+      retries: 6
+      start_period: 30s
+    ports:
+      - mode: ingress
+        target: 8083
+        published: "8083"
+        protocol: tcp
+  quickbite-restaurant:
+    environment:
+      SERVER_PORT: "8082"
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      SPRING_DATASOURCE_PASSWORD: CHANGE_ME
+      SPRING_DATASOURCE_URL: jdbc:postgresql://quickbite-db:5432/postgres
+      SPRING_DATASOURCE_USERNAME: postgres
+    image: quickbite-restaurant-service:latest
+    networks:
+      quickbite-net: null
+    platform: linux/amd64
+    build:
+      context: /Users/phamgiatrung/IdeaProjects/quickbite-session05-exercise03/restaurant-service
+      dockerfile: Dockerfile
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1:8082/health/database
+      timeout: 5s
+      interval: 10s
+      retries: 6
+      start_period: 30s
+    ports:
+      - mode: ingress
+        target: 8082
+        published: "8082"
+        protocol: tcp
+  quickbite-user:
+    environment:
+      SERVER_PORT: "8081"
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      SPRING_DATASOURCE_PASSWORD: CHANGE_ME
+      SPRING_DATASOURCE_URL: jdbc:postgresql://quickbite-db:5432/postgres
+      SPRING_DATASOURCE_USERNAME: postgres
+    image: quickbite-user-service:latest
+    networks:
+      quickbite-net: null
+    platform: linux/amd64
+    build:
+      context: /Users/phamgiatrung/IdeaProjects/quickbite-session05-exercise03/user-service
+      dockerfile: Dockerfile
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1:8081/health/database
+      timeout: 5s
+      interval: 10s
+      retries: 6
+      start_period: 30s
+    ports:
+      - mode: ingress
+        target: 8081
+        published: "8081"
+        protocol: tcp
+networks:
+  quickbite-net:
+    name: quickbite-net
+    external: true

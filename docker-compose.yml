@@ -1,0 +1,94 @@
+name: quickbite-exercise03
+services:
+  quickbite-user:
+    image: quickbite-user-service:latest
+    platform: linux/amd64
+    build:
+      context: ./user-service
+    ports:
+      - "${USER_SERVER_PORT}:${USER_SERVER_PORT}"
+    environment:
+      SERVER_PORT: "${USER_SERVER_PORT}"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://${DB_HOST}:${DB_PORT}/${USER_DB_NAME}"
+      SPRING_DATASOURCE_USERNAME: "${USER_DB_USERNAME}"
+      SPRING_DATASOURCE_PASSWORD: "${USER_DB_PASSWORD}"
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+    networks:
+      - quickbite-net
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:${USER_SERVER_PORT}/health/database"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  quickbite-restaurant:
+    image: quickbite-restaurant-service:latest
+    platform: linux/amd64
+    build:
+      context: ./restaurant-service
+    ports:
+      - "${RESTAURANT_SERVER_PORT}:${RESTAURANT_SERVER_PORT}"
+    environment:
+      SERVER_PORT: "${RESTAURANT_SERVER_PORT}"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://${DB_HOST}:${DB_PORT}/${RESTAURANT_DB_NAME}"
+      SPRING_DATASOURCE_USERNAME: "${RESTAURANT_DB_USERNAME}"
+      SPRING_DATASOURCE_PASSWORD: "${RESTAURANT_DB_PASSWORD}"
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+    networks:
+      - quickbite-net
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:${RESTAURANT_SERVER_PORT}/health/database"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  quickbite-order:
+    image: quickbite-order-service:latest
+    platform: linux/amd64
+    build:
+      context: ./order-service
+    ports:
+      - "${ORDER_SERVER_PORT}:${ORDER_SERVER_PORT}"
+    environment:
+      SERVER_PORT: "${ORDER_SERVER_PORT}"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://${DB_HOST}:${DB_PORT}/${ORDER_DB_NAME}"
+      SPRING_DATASOURCE_USERNAME: "${ORDER_DB_USERNAME}"
+      SPRING_DATASOURCE_PASSWORD: "${ORDER_DB_PASSWORD}"
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+    networks:
+      - quickbite-net
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:${ORDER_SERVER_PORT}/health/database"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  quickbite-notification:
+    image: quickbite-notification-service:latest
+    platform: linux/amd64
+    build:
+      context: ./notification-service
+    ports:
+      - "${NOTIFICATION_SERVER_PORT}:${NOTIFICATION_SERVER_PORT}"
+    environment:
+      SERVER_PORT: "${NOTIFICATION_SERVER_PORT}"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://${DB_HOST}:${DB_PORT}/${NOTIFICATION_DB_NAME}"
+      SPRING_DATASOURCE_USERNAME: "${NOTIFICATION_DB_USERNAME}"
+      SPRING_DATASOURCE_PASSWORD: "${NOTIFICATION_DB_PASSWORD}"
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+    networks:
+      - quickbite-net
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:${NOTIFICATION_SERVER_PORT}/health/database"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+networks:
+  quickbite-net:
+    name: quickbite-net
+    external: true
