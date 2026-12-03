@@ -35,7 +35,7 @@ Dừng backend bài 2 trước nếu cổng 8081–8084 đang được sử dụ
 
 .env nằm trong .gitignore; chỉ .env.example với mật khẩu đã thay bằng CHANGE_ME được đưa lên Git. config-example.yml là đầu ra thực tế của `docker compose --env-file .env.example config`; verification.txt ghi kết quả kiểm tra với .env local mà không lưu mật khẩu.
 
-Ảnh chụp terminal cần bổ sung tại homework/session_05/exercise_03/env_config.png. Để ảnh chỉ hiển thị cấu hình mẫu đã ẩn mật khẩu, chạy:
+Ảnh chụp Terminal thực tế do người dùng cung cấp: [env_config.png](homework/session_05/exercise_03/env_config.png). Ảnh hiển thị phần cuối cấu hình nội suy, mật khẩu mẫu CHANGE_ME và mạng external quickbite-net. Để ảnh chỉ hiển thị cấu hình mẫu đã ẩn mật khẩu, chạy:
 
 ```bash
 docker compose --env-file .env.example config
